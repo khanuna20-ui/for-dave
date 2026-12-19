@@ -72,9 +72,8 @@ audio{width:100%;margin-top:16px;height:38px}
   <div class="card">
     <div class="heart">♫</div>
     <p class="small">OUR SONG</p>
-    <audio controls preload="metadata">
-      <source src="lagu-kita.mp3" type="audio/mpeg">
-      Browser kamu belum bisa memutar audio ini.
+    <audio controls preload="auto">
+  <source src="./lagu-kita.mp3" type="audio/mpeg">
     </audio>
     <p class="small">Tekan play untuk mendengarkan ♡</p>
   </div>
@@ -87,9 +86,9 @@ audio{width:100%;margin-top:16px;height:38px}
   <div class="card">
     <p id="question">Kamu sayang aku enggasi sayang ih, kamu paling pengin ngapain? for now</p>
     <div id="choices">
-      <button class="choice" onclick="answer('peluk adekk')">Quality time sederhana</button>
-      <button class="choice" onclick="answer('jalan-jalan berdua')">Jalan-jalan berdua</button>
-      <button class="choice" onclick="answer('atauu cium adek')">Makan enak dan ngobrol</button>
+      <button class="choice" onclick="answer('peluk adekk')">peluk adekk</button>
+      <button class="choice" onclick="answer('jalan-jalan berdua')">jalan-jalan berdua</button>
+      <button class="choice" onclick="answer('atauu cium adek')">atauu cium adek</button>
     </div>
     <p id="feedback"></p>
   </div>
@@ -113,34 +112,74 @@ function show(id){
  document.getElementById(id).classList.add('active');
  window.scrollTo({top:0,behavior:'smooth'});
 }
+
 const qs=[
- {q:"Kamu sayang aku enggasi sayang ih, kamu paling pengin ngapain?",a:["peluk adekk","Jalan-jalan berdua","atauu cium adekk"]},
- {q:"Hal kecil apa yang paling bikin kamu merasa disayang?",a:["Diperhatiin","Ditemenin","Dikasih kata-kata manis"]},
- {q:"Kalau boleh bikin satu kenangan baru bareng aku, kamu pilih apa?",a:["Pergi ke tempat baru","Date sederhana","Foto-foto dan simpan ceritanya"]}
+ {
+  q:"Kamu sayang aku enggasi sayang ih, kamu paling pengin ngapain?",
+  a:["peluk adekk","Jalan-jalan berdua","atauu cium adekk"]
+ },
+ {
+  q:"Hal kecil apa yang paling bikin kamu merasa disayang?",
+  a:["Diperhatiin","Ditemenin","Dikasih kata-kata manis"]
+ },
+ {
+  q:"Kalau boleh bikin satu kenangan baru bareng aku, kamu pilih apa?",
+  a:["Pergi ke tempat baru","Date sederhana","Foto-foto dan simpan ceritanya"]
+ }
 ];
+
 let qi=0;
-function answer(v){
- document.getElementById('feedback').textContent="Kok jawaban kita sama,emg jodoh deh kyknya: "+v+" ♡";
- document.getElementById('nextQuestion').style.display='inline-block';
-}
-function nextQ(){
- qi++;
- if(qi>=qs.length){show('ending');return}
+
+function renderQuestion(){
  document.getElementById('question').textContent=qs[qi].q;
- document.getElementById('choices').innerHTML=qs[qi].a.map(x=>`<button class="choice" onclick="answer(${JSON.stringify(x)})">${x}</button>`).join('');
+
+ const choices=document.getElementById('choices');
+ choices.innerHTML='';
+
+ qs[qi].a.forEach(x=>{
+  const btn=document.createElement('button');
+  btn.className='choice';
+  btn.textContent=x;
+  btn.onclick=()=>answer(x);
+  choices.appendChild(btn);
+ });
+
  document.getElementById('feedback').textContent='';
  document.getElementById('nextQuestion').style.display='none';
 }
+
+function answer(v){
+ document.getElementById('feedback').textContent=
+ "Kok jawaban kita sama, emg jodoh deh kyknya: "+v+" ♡";
+
+ document.getElementById('nextQuestion').style.display='inline-block';
+}
+
+function nextQ(){
+ qi++;
+
+ if(qi>=qs.length){
+  show('ending');
+  return;
+ }
+
+ renderQuestion();
+}
+
 function petals(){
- const el=document.createElement('div');el.className='flower';
+ const el=document.createElement('div');
+ el.className='flower';
  el.textContent=['✿','❀','♡','✾'][Math.floor(Math.random()*4)];
  el.style.left=Math.random()*100+'vw';
  el.style.fontSize=(12+Math.random()*13)+'px';
  el.style.animationDuration=(8+Math.random()*8)+'s';
  el.style.color=['#c7b39a','#d8c8b4','#b7a48d'][Math.floor(Math.random()*3)];
- document.body.appendChild(el);setTimeout(()=>el.remove(),17000);
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),17000);
 }
+
 setInterval(petals,1100);
+renderQuestion();
 </script>
 </body>
 </html>
