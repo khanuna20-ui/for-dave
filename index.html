@@ -73,7 +73,7 @@ audio{width:100%;margin-top:16px;height:38px}
     <div class="heart">♫</div>
     <p class="small">OUR SONG</p>
     <audio controls preload="auto">
-  <source src="./lagu%20kitaa.mp3" type="audio/mpeg">
+  <source src="./lagu kitaa.mp3" type="audio/mpeg">
     </audio>
     <p class="small">Tekan play untuk mendengarkan ♡</p>
   </div>
@@ -179,7 +179,11 @@ function petals(){
 }
 
 setInterval(petals,1100);
-renderQuestion();
+
+document.addEventListener('DOMContentLoaded',function(){
+ qi=0;
+ renderQuestion();
+});
 </script>
 </body>
 </html>
