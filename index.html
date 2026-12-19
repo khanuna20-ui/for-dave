@@ -37,7 +37,7 @@ audio{width:100%;margin-top:16px;height:38px}
   <div class="eyebrow">a little something for you</div>
   <div class="heart">♡</div>
   <h1>for my<br>sayanggku dave</h1>
-  <p>Ada sesuatu kecil yang mau aku kasih tahu.</p>
+  <p>ada sesuatu kecil yang mau aku kasih tauuu tayaang.</p>
   <div class="rule"></div>
   <button onclick="show('letter')">open your letter</button>
   <p class="small">made with love, just for you</p>
@@ -49,12 +49,13 @@ audio{width:100%;margin-top:16px;height:38px}
     <div class="heart">♡</div>
     <h2>dear, dave</h2>
     <p>
-      Hai sayanggku dave. Aku cuma mau bilang kalau aku senang bisa punya kamu.
-      Terima kasih sudah hadir, sudah jadi bagian dari hari-hariku, dan sudah
-      menciptakan banyak hal kecil yang berarti buat aku.
+      haii sayanggku dave. adek cuma mau bilang kalau adekk senang bisa punya kamu.
+      terimaa kasih yaa sudah hadir, sudah jadi bagian dari hari-hariku, dan sudah
+      menciptakan banyak hal kecil yang berarti buat aku,sayang kamuu banget2
     </p>
     <p>
-      Aku mungkin nggak selalu bisa menjelaskan semuanya dengan sempurna,
+      adek mungkin nggak selalu bisa menjelaskan semuanya dengan sempurna,masih suka marah
+      dan mungkin kadang rewel,percayalahh itu caraa nunjukin sayangnya adik ke mass,
       tapi aku harap kamu tahu kalau kehadiran kamu itu berharga.
       Semoga kita terus belajar memahami satu sama lain, saling menjaga,
       dan punya banyak cerita baik ke depannya.
@@ -67,7 +68,7 @@ audio{width:100%;margin-top:16px;height:38px}
 <section class="screen" id="music">
   <div class="eyebrow">our little soundtrack</div>
   <h2>this song is for you</h2>
-  <p>Ada lagu yang pengin aku putar sambil kamu baca ini.</p>
+  <p>aku pengen kamu bukaa ini dengan lagu inii,lagu kitaa.</p>
   <div class="card">
     <div class="heart">♫</div>
     <p class="small">OUR SONG</p>
@@ -84,11 +85,11 @@ audio{width:100%;margin-top:16px;height:38px}
   <div class="eyebrow">a few little questions</div>
   <h2>now, tell me...</h2>
   <div class="card">
-    <p id="question">Kalau kita punya satu hari kosong bareng, kamu paling pengin ngapain?</p>
+    <p id="question">Kamu sayang aku enggasi sayang ih, kamu paling pengin ngapain? for now</p>
     <div id="choices">
-      <button class="choice" onclick="answer('quality time sederhana')">Quality time sederhana</button>
+      <button class="choice" onclick="answer('peluk adekk')">Quality time sederhana</button>
       <button class="choice" onclick="answer('jalan-jalan berdua')">Jalan-jalan berdua</button>
-      <button class="choice" onclick="answer('makan enak dan ngobrol')">Makan enak dan ngobrol</button>
+      <button class="choice" onclick="answer('atauu cium adek')">Makan enak dan ngobrol</button>
     </div>
     <p id="feedback"></p>
   </div>
@@ -99,8 +100,8 @@ audio{width:100%;margin-top:16px;height:38px}
   <div class="eyebrow">one last thing</div>
   <div class="heart">♡</div>
   <h1>you are<br>my favorite</h1>
-  <p>Terima kasih sudah sampai di halaman terakhir. Semoga kamu selalu ingat kalau kamu disayang, dihargai, dan berarti buat aku.</p>
-  <p>Let's keep making lovely memories together.</p>
+  <p>Terima kasih sudah sampai di halaman terakhir sayanggg, Semoga kamu selalu ingat kalau kamu disayang, dihargai, dan berarti buat aku.</p>
+  <p>Let's keep making lovely memories together sama aku terus yaa sayanhh.</p>
   <div class="rule"></div>
   <div class="eyebrow">always yours, with love ♡</div>
   <button class="secondary" onclick="show('welcome')">read it again</button>
@@ -113,13 +114,13 @@ function show(id){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 const qs=[
- {q:"Kalau kita punya satu hari kosong bareng, kamu paling pengin ngapain?",a:["Quality time sederhana","Jalan-jalan berdua","Makan enak dan ngobrol"]},
+ {q:"Kamu sayang aku enggasi sayang ih, kamu paling pengin ngapain?",a:["peluk adekk","Jalan-jalan berdua","atauu cium adekk"]},
  {q:"Hal kecil apa yang paling bikin kamu merasa disayang?",a:["Diperhatiin","Ditemenin","Dikasih kata-kata manis"]},
  {q:"Kalau boleh bikin satu kenangan baru bareng aku, kamu pilih apa?",a:["Pergi ke tempat baru","Date sederhana","Foto-foto dan simpan ceritanya"]}
 ];
 let qi=0;
 function answer(v){
- document.getElementById('feedback').textContent="Aku suka jawaban kamu: "+v+" ♡";
+ document.getElementById('feedback').textContent="Kok jawaban kita sama,emg jodoh deh kyknya: "+v+" ♡";
  document.getElementById('nextQuestion').style.display='inline-block';
 }
 function nextQ(){
