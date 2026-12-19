@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ef">
+<title>For Dave ♡</title>
+<style>
+:root{--cream:#f8f5ef;--paper:#fffefa;--ink:#514b43;--muted:#938a7e;--line:#e8e1d6;--accent:#aa8f72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+main{width:min(100% - 32px,520px);margin:0 auto;padding:34px 0 48px}
+.screen{display:none;min-height:82vh;align-items:center;justify-content:center;text-align:center;flex-direction:column;animation:fade .7s ease}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(35px,9vw,53px);font-weight:400;line-height:1.12;margin:18px 0}
+h2{font-size:30px;font-weight:400;margin:12px 0 18px}
+p{font-size:17px;line-height:1.8;color:#71695f}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:28px 23px;width:100%;box-shadow:0 12px 40px #77664a0b}
+button{border:1px solid var(--accent);background:var(--accent);color:white;padding:14px 22px;border-radius:3px;font:12px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin:8px 4px}
+button.secondary{background:transparent;color:var(--accent)}
+button.choice{display:block;width:100%;margin:10px 0;background:transparent;color:var(--ink);border-color:var(--line);text-transform:none;letter-spacing:.2px;font:15px Georgia,serif}
+button.choice:focus,button.choice:hover{background:#f4efe7}
+.flower{position:fixed;top:-30px;z-index:0;pointer-events:none;animation:fall linear forwards;opacity:.7}
+@keyframes fall{to{transform:translateY(110vh) rotate(280deg);opacity:0}}
+.rule{height:1px;background:var(--line);width:54px;margin:22px auto}
+.small{font:12px Arial,sans-serif;color:var(--muted);line-height:1.7}
+#feedback{min-height:26px;font-style:italic;color:var(--accent)}
+audio{width:100%;margin-top:16px;height:38px}
+.heart{font-size:25px;color:#b49a7d;margin:8px}
+</style>
+</head>
+<body>
+<main>
+<section class="screen active" id="welcome">
+  <div class="eyebrow">a little something for you</div>
+  <div class="heart">♡</div>
+  <h1>for my<br>sayanggku dave</h1>
+  <p>Ada sesuatu kecil yang mau aku kasih tahu.</p>
+  <div class="rule"></div>
+  <button onclick="show('letter')">open your letter</button>
+  <p class="small">made with love, just for you</p>
+</section>
+
+<section class="screen" id="letter">
+  <div class="eyebrow">a letter for you</div>
+  <div class="card">
+    <div class="heart">♡</div>
+    <h2>dear, dave</h2>
+    <p>
+      Hai sayanggku dave. Aku cuma mau bilang kalau aku senang bisa punya kamu.
+      Terima kasih sudah hadir, sudah jadi bagian dari hari-hariku, dan sudah
+      menciptakan banyak hal kecil yang berarti buat aku.
+    </p>
+    <p>
+      Aku mungkin nggak selalu bisa menjelaskan semuanya dengan sempurna,
+      tapi aku harap kamu tahu kalau kehadiran kamu itu berharga.
+      Semoga kita terus belajar memahami satu sama lain, saling menjaga,
+      dan punya banyak cerita baik ke depannya.
+    </p>
+    <p>with love,<br>your person ♡</p>
+  </div>
+  <button onclick="show('music')">next page</button>
+</section>
+
+<section class="screen" id="music">
+  <div class="eyebrow">our little soundtrack</div>
+  <h2>this song is for you</h2>
+  <p>Ada lagu yang pengin aku putar sambil kamu baca ini.</p>
+  <div class="card">
+    <div class="heart">♫</div>
+    <p class="small">OUR SONG</p>
+    <audio controls preload="metadata">
+      <source src="lagu-kita.mp3" type="audio/mpeg">
+      Browser kamu belum bisa memutar audio ini.
+    </audio>
+    <p class="small">Tekan play untuk mendengarkan ♡</p>
+  </div>
+  <button onclick="show('questions')">continue</button>
+</section>
+
+<section class="screen" id="questions">
+  <div class="eyebrow">a few little questions</div>
+  <h2>now, tell me...</h2>
+  <div class="card">
+    <p id="question">Kalau kita punya satu hari kosong bareng, kamu paling pengin ngapain?</p>
+    <div id="choices">
+      <button class="choice" onclick="answer('quality time sederhana')">Quality time sederhana</button>
+      <button class="choice" onclick="answer('jalan-jalan berdua')">Jalan-jalan berdua</button>
+      <button class="choice" onclick="answer('makan enak dan ngobrol')">Makan enak dan ngobrol</button>
+    </div>
+    <p id="feedback"></p>
+  </div>
+  <button id="nextQuestion" class="secondary" onclick="nextQ()" style="display:none">next question</button>
+</section>
+
+<section class="screen" id="ending">
+  <div class="eyebrow">one last thing</div>
+  <div class="heart">♡</div>
+  <h1>you are<br>my favorite</h1>
+  <p>Terima kasih sudah sampai di halaman terakhir. Semoga kamu selalu ingat kalau kamu disayang, dihargai, dan berarti buat aku.</p>
+  <p>Let's keep making lovely memories together.</p>
+  <div class="rule"></div>
+  <div class="eyebrow">always yours, with love ♡</div>
+  <button class="secondary" onclick="show('welcome')">read it again</button>
+</section>
+</main>
+<script>
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+const qs=[
+ {q:"Kalau kita punya satu hari kosong bareng, kamu paling pengin ngapain?",a:["Quality time sederhana","Jalan-jalan berdua","Makan enak dan ngobrol"]},
+ {q:"Hal kecil apa yang paling bikin kamu merasa disayang?",a:["Diperhatiin","Ditemenin","Dikasih kata-kata manis"]},
+ {q:"Kalau boleh bikin satu kenangan baru bareng aku, kamu pilih apa?",a:["Pergi ke tempat baru","Date sederhana","Foto-foto dan simpan ceritanya"]}
+];
+let qi=0;
+function answer(v){
+ document.getElementById('feedback').textContent="Aku suka jawaban kamu: "+v+" ♡";
+ document.getElementById('nextQuestion').style.display='inline-block';
+}
+function nextQ(){
+ qi++;
+ if(qi>=qs.length){show('ending');return}
+ document.getElementById('question').textContent=qs[qi].q;
+ document.getElementById('choices').innerHTML=qs[qi].a.map(x=>`<button class="choice" onclick="answer(${JSON.stringify(x)})">${x}</button>`).join('');
+ document.getElementById('feedback').textContent='';
+ document.getElementById('nextQuestion').style.display='none';
+}
+function petals(){
+ const el=document.createElement('div');el.className='flower';
+ el.textContent=['✿','❀','♡','✾'][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+'vw';
+ el.style.fontSize=(12+Math.random()*13)+'px';
+ el.style.animationDuration=(8+Math.random()*8)+'s';
+ el.style.color=['#c7b39a','#d8c8b4','#b7a48d'][Math.floor(Math.random()*3)];
+ document.body.appendChild(el);setTimeout(()=>el.remove(),17000);
+}
+setInterval(petals,1100);
+</script>
+</body>
+</html>
